@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Cute Shopping Cart </title>
+
+<style>
+/*THEME*/
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #e1f5fe);
+  color: #333;
+}
+h1 {
+  text-align: center;
+  background: #ffb6c1;
+  color: #fff;
+  padding: 15px;
+  margin: 0;
+  font-size: 2em;
+  letter-spacing: 2px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+.container {
+  max-width: 1000px;
+  margin: 25px auto;
+  background: #fffafc;
+  border-radius: 20px;
+  box-shadow: 0 8px 15px rgba(255, 182, 193, 0.5);
+  padding: 25px;
+}
+h2 {
+  color: #ff6fa5;
+  border-left: 5px solid #ffb6c1;
+  padding-left: 10px;
+}
+.product-list,
+.cart-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.item {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 180px;
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.2s;
+}
+.item:hover {
+  transform: scale(1.05);
+}
+.emoji {
+  font-size: 60px;
+  display: block;
+}
+button {
+  background: #ff85b3;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #ff5c96;
+}
+
+/* ---------- CART AREA ---------- */
+.cart-summary {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.cart-item {
+  background: #ffe8ef;
+}
+.remove {
+  background: #ff9e9e;
+}
+.remove:hover {
+  background: #ff7a7a;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  background: #ffb6c1;
+  color: #fff;
+  padding: 10px;
+  margin-top: 30px;
+  border-radius: 0 0 15px 15px;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+
+<h1> Cute Linked-List Shopping Cart</h1>
+
+<div class="container">
+  <div class="products">
+    <h2> Available Products (Singly Linked List)</h2>
+    <div class="product-list" id="productList"></div>
+  </div>
+
+  <div class="cart">
+    <h2> Your Cart (Doubly + Circular Linked List)</h2>
+    <p class="cart-summary" id="cartSummary">(Cart is empty)</p>
+    <div class="cart-list" id="cartList"></div>
+  </div>
+</div>
+
+<!--  C++ CODE SECTION -->
+<div class="container" style="margin-top:40px;">
+  <h2>💻 C++ Linked List Project Code</h2>
+  <p>This is the C++ logic that powers this cute linked-list website </p>
+
+  <a href="linkedlist_project_final.cpp" download
+     style="display:inline-block; background:#ff85b3; color:white;
+            text-decoration:none; padding:10px 18px; border-radius:12px;
+            font-weight:600; margin-top:10px;">
+    ⬇️ Download C++ Code File
+  </a>
+
+  <h3 style="margin-top:25px; color:#ff6fa5;"> Preview of C++ Code </h3>
+  <pre style="background:#fff0f6; padding:15px; border-radius:10px; overflow-x:auto;">
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Product { string name; int price; Product* next; };
+struct Cart { string name; int price; Cart* prev; Cart* next; };
+struct Node { string name; Node* next; };
+
+int main() {
+  cout << "Cute Linked List Project " << endl;
+  // (Full code available in .cpp file)
+  return 0;
+}
+  </pre>
+</div>
+
+<div class="footer">
+  Made with by Insha Javed — Data Structures Project
+</div>
+
+<script>
+//PRODUCT DATA
+const products = [
+  { id: 1, name: "Cupcake", emoji: "🧁", price: 100 },
+  { id: 2, name: "Strawberry Milk", emoji: "🥛", price: 80 },
+  { id: 3, name: "Donut", emoji: "🍩", price: 120 },
+  { id: 4, name: "Macaron", emoji: "🍬", price: 150 },
+  { id: 5, name: "Ice Cream", emoji: "🍨", price: 200 },
+];
+
+let cart = [];
+
+function showProducts() {
+  const list = document.getElementById("productList");
+  list.innerHTML = "";
+  products.forEach((p) => {
+    const div = document.createElement("div");
+    div.classList.add("item");
+    div.innerHTML = `
+      <span class="emoji">${p.emoji}</span>
+      <h3>${p.name}</h3>
+      <p>Rs ${p.price}</p>
+      <button onclick="addToCart(${p.id})">Add </button>`;
+    list.appendChild(div);
+  });
+}
+
+function showCart() {
+  const list = document.getElementById("cartList");
+  const summary = document.getElementById("cartSummary");
+  list.innerHTML = "";
+  if (cart.length === 0) {
+    summary.innerText = "(Cart is empty)";
+    return;
+  }
+
+  let total = 0;
+  cart.forEach((c, i) => {
+    total += c.price;
+    const div = document.createElement("div");
+    div.classList.add("item", "cart-item");
+    div.innerHTML = `
+      <span class="emoji">${c.emoji}</span>
+      <h3>${c.name}</h3>
+      <p>Rs ${c.price}</p>
+      <button class="remove" onclick="removeFromCart(${i})">Remove </button>`;
+    list.appendChild(div);
+  });
+  summary.innerText = `Items: ${cart.length} | Total: Rs ${total}`;
+}
+
+//ADD / REMOVE
+function addToCart(id) {
+  const p = products.find((x) => x.id === id);
+  if (p) {
+    cart.push(p);
+    showCart();
+    heartBurst();
+  }
+}
+function removeFromCart(i) {
+  cart.splice(i, 1);
+  showCart();
+}
+
+//  CIRCULAR SIMULATION
+function circularDisplay() {
+  if (cart.length === 0) return "(Cart empty)";
+  let result = "";
+  for (let i = 0; i < cart.length * 2; i++) {
+    result += cart[i % cart.length].name + " → ";
+  }
+  return result + "(back to start)";
+}
+setInterval(() => console.log("🔄 " + circularDisplay()), 10000);
+
+// HEART ANIMATION 
+function heartBurst() {
+  const heart = document.createElement("div");
+  heart.textContent = "💖";
+  heart.style.position = "fixed";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "80%";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  heart.style.opacity = "0.9";
+  heart.style.transition = "2s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.style.top = Math.random() * 100 + "px";
+    heart.style.opacity = "0";
+  }, 100);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 2000);
+}
+
+//INITIALIZE
+showProducts();
+showCart();
+</script>
+
+</body>
+</html>
